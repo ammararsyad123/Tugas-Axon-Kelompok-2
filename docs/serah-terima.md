@@ -7,7 +7,7 @@ Diperbarui 12 Desember 2026. Dashboard, pipeline, dan monitoring sudah masuk ke 
 | Bagian | Hasil dan tempat mengambil bukti |
 | --- | --- |
 | Build dan staging | Nginx berjalan sebagai UID 101. Nginx dan MySQL sehat. Lihat `compose-status.txt` dan `compose.log` dalam artefak **verification**. |
-| Test | Empat tes SQL dan browser lulus secara lokal dan di CI. KPI utama cocok dengan baseline, termasuk 320 order valid dan 98 pelanggan aktif. Lihat `junit.xml` di artefak CI. |
+| Test | Empat tes SQL dan browser lulus secara lokal (terverifikasi ulang pada stack `axon-verifikasi` port `18080`/`13000`) dan di CI. KPI utama cocok dengan baseline, termasuk 320 order valid dan 98 pelanggan aktif. Lihat `junit.xml` di artefak CI. |
 | Security dan SBOM | Gitleaks, Semgrep, dan Trivy lulus pada PR #11. Pembaruan Alpine menaikkan BusyBox, busybox-binsh, dan ssl_client ke `1.37.0-r32`. Artefak CI memuat laporan scan dan `sbom.cdx.json`. |
 | Operate | Backup dipulihkan di proyek Compose terpisah. Dua puluh query berjalan kembali dan query fakta menghasilkan 2.917 baris. |
 | Monitor | Prometheus menerima metrik container dan respons HTTP. Log 404 ditemukan di Loki. Alert `AxonHttpErrorsHigh` mencapai `firing` pada trafik demo lokal. Tes promtool memeriksa pending, firing, dan kembali normal. |
