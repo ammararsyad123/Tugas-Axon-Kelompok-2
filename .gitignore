@@ -1,0 +1,14 @@
+# dependensi Node (dipasang ulang dengan npm install)
+node_modules/
+
+# rahasia dan konfigurasi lokal
+.env
+*.env
+.claude/
+
+# file sementara
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+Thumbs.db
