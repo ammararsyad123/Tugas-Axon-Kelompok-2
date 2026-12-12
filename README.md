@@ -40,13 +40,9 @@ Proyek dikerjakan mengikuti siklus DevOps 8 tahap (Bab 1):
 
 Klik dua kali `versi-saya/web/index.html`. Tidak perlu server dan tidak perlu internet.
 
-## Progres Siklus DevOps
+## Siklus DevOps
 
-- [x] **Plan** — pertanyaan bisnis dan audit query asli
-- [x] **Code** — query SQL, script Python, dashboard web, repo Git
-- [ ] **Build** — Dockerfile dan docker-compose (dashboard + MySQL)
-- [ ] **Test** — tes otomatis hasil query dan halaman web
-- [ ] **Release** — tag versi dan image
-- [ ] **Deploy** — pipeline CI/CD
-- [ ] **Operate** — layanan berjalan, healthcheck, backup database
-- [ ] **Monitor** — logging dan metrik
+- **Plan dan Code** — analisis bisnis, [threat statement](docs/threat-statement.md), dan pemeriksaan secret.
+- **Build dan Test** — Docker Compose, regresi SQL, smoke test Chromium, dan scan keamanan.
+- **Release dan Deploy** — GitHub Actions menguji deployment staging dan memublikasikan image terverifikasi ke GHCR dari `main` atau tag versi.
+- **Operate dan Monitor** — health check, backup/restore, dan dashboard Grafana. Langkah lengkap ada di [panduan operasi](docs/operasi.md).

@@ -1,0 +1,117 @@
+{
+  "title": "Axon — Operasi",
+  "uid": "axon-operasi",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU per layanan (core)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "axon-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (container_label_com_docker_compose_service) (rate(container_cpu_usage_seconds_total{container_label_com_docker_compose_service!=\"\"}[2m]))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "RAM per layanan (byte)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "axon-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (container_label_com_docker_compose_service) (container_memory_working_set_bytes{container_label_com_docker_compose_service!=\"\"})"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Request per status (per detik)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "axon-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (rate(log_metric_counter_requests_total[2m]))"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "HTTP error 4xx/5xx (per detik)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "axon-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(log_metric_counter_requests_total{status=~\"[45]..\"}[2m])) or vector(0)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Log akses Nginx",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "axon-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{job=\"axon\"}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,22 +1,42 @@
 """Menjalankan setiap blok query di analisis.sql dan audit_query_asli.sql
 pada MySQL lokal, lalu menyimpan hasilnya ke hasil_query.json dan web/data.js.
 
-Pemakaian:  python jalankan_query.py [port] [user]
-(default port 3306, user root; password diminta lewat prompt MySQL bila perlu)
+Pemakaian: python jalankan_query.py [port] [user] atau jalankan_query.py --compose.
+Untuk MySQL lokal, baca password dari MYSQL_PWD bila dibutuhkan.
 """
-import json, re, subprocess, sys, pathlib
+import argparse
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
 
-HERE = pathlib.Path(__file__).parent
-MYSQL = r"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
-PORT = sys.argv[1] if len(sys.argv) > 1 else "3306"
-USER = sys.argv[2] if len(sys.argv) > 2 else "root"
+from buat_data_js import tulis_data_js
+
+HERE = Path(__file__).resolve().parent
+WINDOWS_MYSQL = Path(r"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe")
+MYSQL_OPTIONS = ["--batch", "--raw", "--default-character-set=latin1", "classicmodels"]
 
 
-def run(sql):
+def mysql_local(port, user):
+    default = str(WINDOWS_MYSQL) if WINDOWS_MYSQL.is_file() else "mysql"
+    mysql = os.environ.get("MYSQL_EXECUTABLE", default)
+    return [mysql, "-u", user, "-h", "127.0.0.1", "-P", port, *MYSQL_OPTIONS]
+
+
+def mysql_compose():
+    return [
+        "docker", "compose", "exec", "-T", "db", "sh", "-ec",
+        'export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"; exec mysql -uroot "$@"',
+        "mysql", *MYSQL_OPTIONS,
+    ]
+
+
+def run(mysql, sql):
     out = subprocess.run(
-        [MYSQL, "-u", USER, "-h", "127.0.0.1", "-P", PORT, "classicmodels",
-         "--batch", "--raw", "--default-character-set=latin1", "-e", sql],
-        capture_output=True, text=True, encoding="latin-1")
+        [*mysql, "-e", sql], cwd=HERE.parent, timeout=60,
+        capture_output=True, text=True, encoding="latin-1",
+    )
     if out.returncode:
         raise RuntimeError(out.stderr)
     lines = out.stdout.rstrip("\n").split("\n")
@@ -48,17 +68,30 @@ def blocks(path):
         yield qid, title, sql
 
 
-result = {}
-for f in ["analisis.sql", "audit_query_asli.sql", "dashboard_data.sql"]:
-    if not (HERE / f).exists():
-        continue
-    for qid, title, sql in blocks(f):
-        exec_sql = "\n".join(l for l in sql.splitlines() if not l.lstrip().startswith("--"))
-        result[qid] = {"title": title, "sql": sql, **run(exec_sql)}
-        print(f"{qid}: {len(result[qid]['rows'])} baris")
+def collect_results(mysql):
+    result = {}
+    for filename in ("analisis.sql", "audit_query_asli.sql", "dashboard_data.sql"):
+        for qid, title, sql in blocks(filename):
+            exec_sql = "\n".join(line for line in sql.splitlines() if not line.lstrip().startswith("--"))
+            result[qid] = {"title": title, "sql": sql, **run(mysql, exec_sql)}
+    return result
 
-(HERE / "hasil_query.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 
-# Tulis ulang web/data.js supaya web memakai hasil terbaru
-from buat_data_js import tulis_data_js
-tulis_data_js()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("port", nargs="?", default="3306")
+    parser.add_argument("user", nargs="?", default="root")
+    parser.add_argument("--compose", action="store_true", help="Gunakan layanan db dari Docker Compose")
+    args = parser.parse_args()
+
+    mysql = mysql_compose() if args.compose else mysql_local(args.port, args.user)
+    result = collect_results(mysql)
+    for qid, query in result.items():
+        print(f"{qid}: {len(query['rows'])} baris")
+
+    (HERE / "hasil_query.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    tulis_data_js()
+
+
+if __name__ == "__main__":
+    main()
