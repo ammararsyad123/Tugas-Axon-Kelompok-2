@@ -4,7 +4,9 @@ from decimal import Decimal
 
 import pytest
 
-from jalankan_query import HERE, collect_results, mysql_compose
+from jalankan_query import HERE, collect_results, mysql_compose, run
+
+RANKED_AUDITS = {"A2_asli", "A2_fix", "A3_asli", "A3_fix"}
 
 
 @pytest.fixture(scope="module")
@@ -31,4 +33,15 @@ def test_queries_match_dashboard_snapshot(results):
     for query_id, query in results.items():
         expected = snapshot[query_id]
         assert query["columns"] == expected["columns"], query_id
-        assert Counter(map(tuple, query["rows"])) == Counter(map(tuple, expected["rows"])), query_id
+        rows = Counter(map(tuple, query["rows"]))
+        baseline = Counter(map(tuple, expected["rows"]))
+        if query_id in RANKED_AUDITS:
+            # LIMIT 3 dapat memilih produk/pelanggan berbeda dari kelompok dengan skor seri.
+            full_sql, _ = query["sql"].rsplit("\n", 1)
+            candidates = Counter(map(tuple, run(mysql_compose(), full_sql)["rows"]))
+            assert rows <= candidates and baseline <= candidates, query_id
+            assert sorted(row[-1] for row in query["rows"]) == sorted(
+                row[-1] for row in expected["rows"]
+            ), query_id
+        else:
+            assert rows == baseline, query_id
