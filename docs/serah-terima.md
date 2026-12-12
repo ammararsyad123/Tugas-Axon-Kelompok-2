@@ -1,20 +1,31 @@
 # Serah terima Axon Kelompok 2
 
-Diperbarui 12 Desember 2026. Pekerjaan ada di branch `codex/feature/axon-devops` dan [draft PR #1](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/pull/1). Cakupan tiap tahap tercatat pada [GitHub Issues #3–#10](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/issues). Label status dipakai untuk melacak progres.
+Diperbarui 12 Desember 2026. Dashboard, pipeline, dan monitoring sudah masuk ke `main` lewat [PR #1](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/pull/1) dan [PR #11](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/pull/11). PR #11 berasal dari branch `fix/axon-release-readiness` dengan merge commit `2799608`. Daftar tahap dan statusnya ada di [GitHub Issues](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/issues).
 
-## Hasil yang sudah diverifikasi
+## Bukti yang sudah diverifikasi
 
-- Image dashboard Nginx berjalan sebagai UID 101. Dashboard dan MySQL dilaporkan sehat oleh Compose.
-- Empat tes lokal lulus dengan Edge. Tes mencakup regresi query terhadap MySQL, angka KPI, seluruh tab, filter tahun, dan respons HTTP. Laporan JUnit lokal ada di `reports/junit-edge.xml`.
-- Backup dipulihkan ke proyek Compose terpisah. Dua puluh query dapat dijalankan ulang dan query fakta menghasilkan 2.917 baris. Backup lokal ada di `reports/classicmodels.sql`.
-- cAdvisor mengirim metrik memori layanan ke Prometheus. Fluent Bit mencatat respons 200 dan 404. Log `/bukti-monitor-404` ditemukan di Loki. Grafana menyediakan dashboard **Axon — Operasi**.
-- Gitleaks lulus di CI. [Run awal](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/actions/runs/48919007044) menemukan ketidakcocokan runner Playwright, lalu runner dipatok ke Ubuntu 24.04. [Run selanjutnya](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/actions/runs/48919261671) berhenti di Semgrep karena enam pemakaian tag action yang dapat berubah. Action sudah dipatok ke SHA penuh dalam commit serah terima. Periksa [Checks PR](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/pull/1/checks) untuk hasil setelah perbaikan.
+| Bagian | Hasil dan tempat mengambil bukti |
+| --- | --- |
+| Build dan staging | Nginx berjalan sebagai UID 101. Nginx dan MySQL sehat. Lihat `compose-status.txt` dan `compose.log` dalam artefak **verification**. |
+| Test | Empat tes SQL dan browser lulus secara lokal dan di CI. KPI utama cocok dengan baseline, termasuk 320 order valid dan 98 pelanggan aktif. Lihat `junit.xml` di artefak CI. |
+| Security dan SBOM | Gitleaks, Semgrep, dan Trivy lulus pada PR #11. Pembaruan Alpine menaikkan BusyBox, busybox-binsh, dan ssl_client ke `1.37.0-r32`. Artefak CI memuat laporan scan dan `sbom.cdx.json`. |
+| Operate | Backup dipulihkan di proyek Compose terpisah. Dua puluh query berjalan kembali dan query fakta menghasilkan 2.917 baris. |
+| Monitor | Prometheus menerima metrik container dan respons HTTP. Log 404 ditemukan di Loki. Alert `AxonHttpErrorsHigh` mencapai `firing` pada trafik demo lokal. Tes promtool memeriksa pending, firing, dan kembali normal. |
 
-## Pekerjaan berikutnya
+- [Run hijau PR #11 dan semua artefak verifikasi](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/actions/runs/48920434883).
+- [Run main dari merge commit yang menerbitkan image per SHA](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/actions/runs/48920660667).
+- [Riwayat workflow untuk run tag dan simulasi gagal](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/actions/workflows/devops.yml).
 
-1. Tunggu CI branch lulus dan simpan artefak **verification**. Jika scan menemukan masalah, perbaiki sebelum review. Jalankan simulasi gagal dari workflow manual saat workflow tersedia di main untuk bukti kontrol deploy.
-2. Minta anggota kelompok lain meninjau PR. Pemilik repo mengatur akses collaborator apabila diperlukan. Setelah review dan merge, pastikan image SHA muncul di GHCR. Tag `v1.0.0` dari main yang sudah lulus dan periksa GitHub Release serta aset SBOM.
-3. Staging CI hidup selama job berjalan. Jika kelompok menyediakan host demo, gunakan image bertag dari GHCR. Ikuti [panduan operasi](operasi.md) untuk start/stop, backup/restore, dan monitoring. Ambil screenshot GitHub Issues, CI merah/hijau, layanan sehat, serta dashboard Grafana untuk video.
-4. [Issue #2](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/issues/2) mencatat usulan alert lonjakan error 4xx/5xx untuk siklus dan rilis `v1.1.0`. Pemantauan menemukan bahwa respons 404 terlihat pada log dan metrik, sehingga data untuk aturan alert sudah tersedia.
+## Rilis dan simulasi gagal
 
-`reports/` dan `.env` diabaikan Git. Jalankan kembali langkah pada panduan untuk membuat bukti lokal di komputer anggota lain.
+Tag `v1.0.0` sudah dipush dan menunjuk ke `2799608`. Verifikasi hasil publikasi pada [halaman Releases](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/releases). Saat pencatatan ini dibuat, workflow masih berjalan. Setelah sukses, rilis memuat aset SBOM dan image tersedia di `ghcr.io/ammararsyad123/tugas-axon-kelompok-2/dashboard:v1.0.0`.
+
+Workflow manual di `main` sudah dipicu dengan `simulate_failure=true`. Run itu sengaja mengarahkan browser ke port yang salah. Ambil bukti dari hasil akhirnya. Langkah **Uji SQL dan browser** semestinya merah dan job **publish** dilewati.
+
+## Pekerjaan kelompok yang tersisa
+
+1. Ambil screenshot issue, run hijau, run simulasi merah, release, layanan sehat, dan panel Grafana untuk video 10–15 menit. Pemilik repo mengatur akses anggota yang masih membutuhkan izin. Riwayat review antaranggota masih perlu dilengkapi.
+2. Staging CI hidup selama job berjalan. Untuk demo pada host kelompok, ikuti [panduan operasi](operasi.md) dan pakai image bertag yang sudah terbit. Gunakan dashboard **Axon — Operasi** serta Grafana Explore untuk memperlihatkan metrik dan log.
+3. [Issue #2](https://github.com/ammararsyad123/Tugas-Axon-Kelompok-2/issues/2) mencatat temuan monitoring yang melahirkan aturan alert. Atur rencana lanjutan dan tanggal versi berikutnya bersama kelompok.
+
+`reports/` dan `.env` diabaikan Git. Bukti lokal pengujian disimpan di `reports/junit-release.xml`, `reports/classicmodels.sql`, dan `reports/alert-live.json`.
