@@ -1,0 +1,11 @@
+groups:
+  - name: axon-http
+    rules:
+      - alert: AxonHttpErrorsHigh
+        expr: sum(increase(log_metric_counter_requests_total{job="nginx",status=~"[45].."}[5m])) > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Lonjakan respons HTTP 4xx atau 5xx pada Axon
+          description: Lebih dari 10 respons error dalam lima menit selama dua menit berturut-turut. Cari request terkait di log akses Nginx pada Grafana.
