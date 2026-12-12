@@ -1,0 +1,25 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'log_metric_counter_requests_total{job="nginx",status="404"}'
+        values: '0+3x8 24+0x7'
+      - series: 'log_metric_counter_requests_total{job="nginx",status="200"}'
+        values: '0+40x16'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: AxonHttpErrorsHigh
+        exp_alerts: []
+      - eval_time: 7m
+        alertname: AxonHttpErrorsHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: Lonjakan respons HTTP 4xx atau 5xx pada Axon
+              description: Lebih dari 10 respons error dalam lima menit selama dua menit berturut-turut. Cari request terkait di log akses Nginx pada Grafana.
+      - eval_time: 15m
+        alertname: AxonHttpErrorsHigh
+        exp_alerts: []

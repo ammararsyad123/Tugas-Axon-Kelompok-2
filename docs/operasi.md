@@ -39,6 +39,8 @@ curl -i http://127.0.0.1:8080/bukti-404
 
 Masuk ke Grafana di http://127.0.0.1:3000 sebagai `admin` dengan password dari `.env`. Buka dashboard **Axon — Operasi**. Beri Prometheus waktu untuk mengambil beberapa sampel. Setelah menimbulkan trafik berulang, tangkap CPU/RAM, status HTTP, serta log 404. cAdvisor membutuhkan Docker Linux dengan akses ke cgroup dan metadata engine. Jalankan overlay hanya pada host demo tepercaya karena cAdvisor memakai hak istimewa. Log akses di volume dapat dirotasi dengan mengganti nama file lalu meminta Nginx membuka ulang log melalui `nginx -s reopen` di kontainer dashboard.
 
+Alert `AxonHttpErrorsHigh` menyala ketika jumlah respons 4xx/5xx dalam lima menit melebihi 10 selama dua menit. Di Grafana Explore pilih Prometheus dan jalankan `ALERTS{alertname="AxonHttpErrorsHigh"}` untuk melihat status pending atau firing. Gunakan Loki dengan `{job="axon"} | json | status =~ "[45].."` untuk menelusuri request. Uji aturan di CI meliputi kondisi pending, firing, dan kembali normal.
+
 ## Bukti CI dan rilis
 
 `python -m pip install -r tests/requirements.txt`, `python -m playwright install chromium`, lalu `python -m pytest --junitxml=reports/junit.xml` menjalankan tes lokal setelah Compose sehat. Unduh artefak **verification** dari GitHub Actions untuk JUnit, Gitleaks, Semgrep, Trivy, SBOM, dan log Compose. Jalankan workflow manual dengan `simulate_failure` untuk membuktikan smoke test gagal.

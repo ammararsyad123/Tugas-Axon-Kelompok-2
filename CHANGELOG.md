@@ -1,5 +1,10 @@
 # Changelog
 
+## Belum dirilis
+
+- Terapkan pembaruan paket Alpine saat build untuk memperbaiki temuan BusyBox pada Trivy.
+- Pantau lonjakan HTTP 4xx/5xx dengan aturan Prometheus yang diuji otomatis.
+
 ## v1.0.0
 
 - Dashboard offline dan image Nginx non-root.

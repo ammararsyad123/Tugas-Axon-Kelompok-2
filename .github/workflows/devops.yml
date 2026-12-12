@@ -44,6 +44,10 @@ jobs:
         env:
           AXON_PORT: ${{ inputs.simulate_failure && '1' || '8080' }}
         run: python -m pytest --junitxml=reports/junit.xml
+      - name: Uji aturan alert Prometheus
+        run: |
+          set -o pipefail
+          docker run --rm --entrypoint /bin/promtool -v "$PWD/monitor:/config:ro" -w /config prom/prometheus:v3.5.1 test rules alerts.test.yml | tee reports/promtool.txt
       - name: Trivy dan SBOM
         run: |
           docker save axon-dashboard:local -o reports/dashboard.tar

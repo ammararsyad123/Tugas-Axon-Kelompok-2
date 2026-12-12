@@ -13,6 +13,7 @@ services:
     image: prom/prometheus:v3.5.1
     volumes:
       - ./monitor/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitor/alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus-data:/prometheus
     restart: unless-stopped
   fluent-bit:
