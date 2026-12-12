@@ -1,0 +1,52 @@
+services:
+  dashboard:
+    build: .
+    image: ${AXON_IMAGE:-axon-dashboard:local}
+    ports:
+      - "127.0.0.1:${AXON_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    volumes:
+      - dashboard-logs:/var/log/axon
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Isi MYSQL_ROOT_PASSWORD di .env}
+      MYSQL_ROOT_HOST: localhost
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - type: bind
+        source: ./AXON-sales-report/Axon sales - Mysql Database.sql
+        target: /docker-entrypoint-initdb.d/01-classicmodels.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - test "$$(cat /proc/1/comm)" = mysqld && MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot classicmodels -Nse 'SELECT 1 FROM orders LIMIT 1'
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks: [database]
+    restart: unless-stopped
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  mysql-data:
+  dashboard-logs:

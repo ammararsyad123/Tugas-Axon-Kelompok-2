@@ -12,3 +12,8 @@ __pycache__/
 ~$*
 .DS_Store
 Thumbs.db
+
+# hasil tes, pemindaian dan backup lokal
+.pytest_cache/
+reports/
+backups/

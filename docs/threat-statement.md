@@ -1,0 +1,3 @@
+# Threat statement Axon
+
+Aset yang dilindungi meliputi integritas laporan penjualan, dump dan backup MySQL, kredensial lokal, serta image yang dirilis. Pengunjung bisa mengirim request yang memenuhi log atau mencari berkas yang tidak sengaja ikut masuk image. Kontributor atau dependensi yang disusupi bisa mengubah query, memasukkan secret, atau menerbitkan image yang berbeda dari yang diuji. Dampaknya meliputi laporan yang menyesatkan, kebocoran kredensial, dan gangguan ketersediaan. Image hanya menyalin aset web dan berjalan sebagai pengguna non-root. MySQL berada di jaringan internal, password disimpan di konfigurasi lokal, dan pipeline memeriksa secret, kode, dan image sebelum publikasi. Pantau lonjakan HTTP 4xx/5xx dan periksa log untuk menelusuri pola request.
