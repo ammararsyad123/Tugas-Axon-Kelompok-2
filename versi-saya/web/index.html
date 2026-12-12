@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXON Classic Models · Laporan Penjualan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header gelap + menu tab. Isi tiap tab dibuat oleh app.js -->
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">AXON</span><span class="brand-sub">Classic Models</span></div>
+  <nav class="tabs" id="tabs" aria-label="Menu utama">
+    <a href="#ringkasan" data-tab="ringkasan">Ringkasan</a>
+    <a href="#produk" data-tab="produk">Produk</a>
+    <a href="#pelanggan" data-tab="pelanggan">Pelanggan</a>
+    <a href="#sales" data-tab="sales">Tim sales</a>
+    <a href="#audit" data-tab="audit">Audit query</a>
+    <a href="#sql" data-tab="sql">Query SQL</a>
+  </nav>
+  <div class="topbar-note">← → pindah tab</div>
+</header>
+
+<main>
+  <!-- 1. Ringkasan -->
+  <section class="tab" id="tab-ringkasan">
+    <div class="page">
+      <div class="eyebrow">Laporan penjualan · Jan 2003 – Mei 2005</div>
+      <div class="headrow">
+        <h1>Penjualan terus naik, November selalu jadi puncaknya</h1>
+        <div class="chips" id="yearChips" role="group" aria-label="Filter tahun"></div>
+      </div>
+      <div class="specsheet" id="kpiRingkasan"></div>
+      <div class="grid">
+        <div class="panel c8">
+          <div class="panel-head"><h3>Pendapatan bulanan</h3><div class="legend" id="lgTrend"></div></div>
+          <div id="chTrend"></div>
+        </div>
+        <div class="panel c4">
+          <div class="panel-head"><h3>Pendapatan per lini produk</h3></div>
+          <div id="chLini"></div>
+        </div>
+        <div class="panel c7">
+          <div class="panel-head"><h3>Pelanggan terbesar</h3><span class="muted" id="subTop"></span></div>
+          <div id="tbTop"></div>
+        </div>
+        <div class="panel dark c5" id="auditCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Produk -->
+  <section class="tab" id="tab-produk"><div class="page" id="pgProduk"></div></section>
+  <!-- 3. Pelanggan -->
+  <section class="tab" id="tab-pelanggan"><div class="page" id="pgPelanggan"></div></section>
+  <!-- 4. Tim sales -->
+  <section class="tab" id="tab-sales"><div class="page" id="pgSales"></div></section>
+  <!-- 5. Audit query -->
+  <section class="tab" id="tab-audit"><div class="page" id="pgAudit"></div></section>
+  <!-- 6. Query SQL: daftar isi di kiri, konten di kanan -->
+  <section class="tab" id="tab-sql">
+    <div class="page sqlpage">
+      <aside class="toc" id="sqlToc" aria-label="Daftar query"></aside>
+      <div class="sqlbody" id="pgSql"></div>
+    </div>
+  </section>
+</main>
+
+<div id="tip" role="tooltip"></div>
+
+<!-- data.js harus dimuat sebelum app.js -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

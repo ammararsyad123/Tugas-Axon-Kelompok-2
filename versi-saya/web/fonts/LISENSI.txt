@@ -1,0 +1,3 @@
+Font di folder ini (Barlow Condensed, Inter, JetBrains Mono) berlisensi
+SIL Open Font License 1.1 - bebas dipakai dan disertakan dalam proyek.
+Sumber: Fontsource (https://fontsource.org), subset latin, format woff2.

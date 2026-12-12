@@ -1,0 +1,193 @@
+/* =====================================================================
+   style.css — gaya "showroom aluminium"
+   Warna: abu logam + putih + hitam, satu aksen biru untuk data penting.
+   Font dimuat dari folder fonts/ supaya tetap tampil tanpa internet.
+   ===================================================================== */
+
+/* ---------- Font lokal ---------- */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url("fonts/barlow-condensed-600.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url("fonts/barlow-condensed-700.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("fonts/inter-500.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("fonts/inter-600.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("fonts/inter-700.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("fonts/jetbrains-mono-400.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url("fonts/jetbrains-mono-600.woff2") format("woff2")}
+
+/* ---------- Variabel warna & huruf ---------- */
+:root{
+  --bg:#e9eaec;          /* latar halaman: abu logam */
+  --card:#ffffff;        /* kartu/panel */
+  --border:#d5d9de;      /* garis kartu */
+  --ink:#15171a;         /* teks utama, header, kartu gelap */
+  --muted:#4f5560;       /* teks redup */
+  --rule:#e3e6ea;        /* garis tabel */
+  --blue:#1f4fd1;        /* aksen tunggal: data penting */
+  --blue-light:#7da2ff;  /* aksen di atas latar gelap */
+  --blue-tint:#eef2fd;   /* sorotan baris tabel (turunan aksen) */
+  --up:#1a7f4b;          /* angka naik */
+  --gray-bar:#aab0b9;    /* batang grafik biasa */
+  --head:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+code{font-family:var(--mono);font-size:.88em;background:#f1f2f4;border:1px solid var(--rule);padding:0 5px;border-radius:4px}
+b,strong{font-weight:600}
+
+/* ---------- Header + tab ---------- */
+.topbar{position:sticky;top:0;z-index:30;height:64px;background:var(--ink);color:#fff;display:flex;align-items:stretch;gap:40px;padding:0 40px}
+.brand{display:flex;align-items:baseline;gap:10px;align-self:center;white-space:nowrap}
+.brand-mark{font:700 28px/1 var(--head);letter-spacing:.08em}
+.brand-sub{font:500 13px/1 var(--body);color:rgba(255,255,255,.62);letter-spacing:.04em;text-transform:uppercase}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;padding:0 16px;color:rgba(255,255,255,.72);text-decoration:none;font:500 15px var(--body);white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.tabs a:hover{color:#fff}
+.tabs a.on{color:#fff;border-bottom-color:var(--blue-light)}
+.topbar-note{margin-left:auto;align-self:center;font-size:13px;color:rgba(255,255,255,.5);white-space:nowrap}
+
+/* ---------- Halaman ---------- */
+.tab{display:none}
+.tab.on{display:block}
+.page{max-width:1760px;margin:0 auto;padding:36px 40px 56px}
+.eyebrow{font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h1{font:700 52px/1.04 var(--head);margin:0;letter-spacing:.005em;max-width:1150px}
+h2{font:700 36px/1.1 var(--head);margin:0 0 6px}
+h3{font:600 21px/1.2 var(--head);margin:0;letter-spacing:.02em;text-transform:uppercase}
+.lead{font-size:16px;color:var(--muted);max-width:980px;margin:12px 0 0}
+.muted{color:var(--muted);font-size:14px}
+.headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:28px}
+
+/* ---------- Chip filter tahun ---------- */
+.chips{display:flex;gap:8px;flex:none}
+.chips button{font:500 15px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 18px;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- KPI "lembar spesifikasi" ---------- */
+.specsheet{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);border-bottom:1px solid var(--border);margin-bottom:28px}
+.spec{padding:16px 24px 18px;border-left:1px solid var(--border)}
+.spec:first-child{border-left:0;padding-left:0}
+.spec .k{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.spec .v{font:700 46px/1.1 var(--head);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.spec .v small{font-size:28px;color:var(--muted)}
+.spec .s{font-size:14px;color:var(--muted)}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--ink);font-weight:600}
+
+/* ---------- Grid & panel ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.grid + .grid{margin-top:20px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 24px;min-width:0}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.panel-note{font-size:14px;color:var(--muted);margin:-4px 0 12px}
+.panel svg{display:block;width:100%;overflow:visible}
+.panel svg text{font-family:var(--body)}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.legend i.dash{height:0!important;background:none!important;border-top:3px dashed}
+
+/* ---------- Kartu gelap (Temuan audit) ---------- */
+.panel.dark{background:var(--ink);border-color:var(--ink);color:#fff;display:flex;flex-direction:column}
+.panel.dark h3{color:#fff}
+.panel.dark .eyebrow{color:var(--blue-light)}
+.finding{display:grid;grid-template-columns:44px 1fr;gap:4px;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.88)}
+.finding:first-of-type{border-top:0}
+.finding .no{font:700 26px/1.1 var(--head);color:var(--blue-light)}
+.finding b{color:#fff}
+.panel.dark a.more{margin-top:auto;padding-top:14px;color:var(--blue-light);font-weight:600;text-decoration:none;font-size:15.5px}
+.panel.dark a.more:hover{text-decoration:underline}
+
+/* ---------- Tabel ---------- */
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{font:600 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;background:var(--card);position:sticky;top:0}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.t th.n,table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t td.nw{white-space:nowrap}
+table.t tr.hi td{background:var(--blue-tint);font-weight:600}
+table.t tr.hi td.n{color:var(--blue)}
+table.t .rk{font:700 18px var(--head);color:var(--muted)}
+table.t tr.top .rk{color:var(--blue)}
+.tscroll{max-height:440px;overflow:auto}
+.rowcount{font-size:13px;color:var(--muted);margin-top:8px}
+.bar-in{height:4px;background:var(--gray-bar);margin-top:6px}
+tr.top .bar-in{background:var(--blue)}
+
+/* ---------- Kode SQL ---------- */
+.code{position:relative;background:var(--ink);border-radius:10px;overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 16px;border-bottom:1px solid rgba(255,255,255,.1);font:600 12.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.copy{font:500 13px var(--body);color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:6px;padding:4px 12px;cursor:pointer;text-transform:none;letter-spacing:0}
+.copy:hover{border-color:var(--blue-light);color:var(--blue-light)}
+.copy.done{border-color:var(--blue-light);color:var(--blue-light)}
+pre.sql{margin:0;padding:16px 18px;overflow-x:auto;font:400 14px/1.6 var(--mono);color:#e6e8eb;white-space:pre;max-height:520px}
+.sql .k{color:var(--blue-light);font-weight:600}
+.sql .f{color:#ffffff;font-weight:600}
+.sql .s{color:#c3c9d2}
+.sql .c{color:#868d98;font-style:italic}
+.sql .n{color:#ffffff}
+
+/* ---------- Audit & Query SQL ---------- */
+.block{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-top:24px}
+.block-top{display:flex;gap:16px;align-items:baseline;margin-bottom:8px}
+.block-top .idx{font:700 18px var(--head);color:var(--blue);letter-spacing:.06em;white-space:nowrap}
+.question{font-size:17px;line-height:1.5;margin:4px 0 18px;max-width:1100px}
+.question b{font-weight:600}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.twocol + .twocol{margin-top:22px}
+.collabel{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.tag{font:600 12px var(--body);letter-spacing:.06em;padding:3px 10px;border-radius:999px;border:1px solid var(--ink);color:var(--ink)}
+.tag.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.explain ol{margin:0;padding-left:20px}
+.explain li{margin-bottom:8px}
+.note{border-top:1px solid var(--rule);margin-top:20px;padding-top:16px;display:grid;grid-template-columns:150px 1fr;gap:16px}
+.note .lbl{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.note ul{margin:0;padding-left:18px}
+.note li{margin-bottom:6px}
+.note p{margin:0}
+
+/* Query SQL: daftar isi menempel di kiri */
+.sqlpage{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:88px;border-top:3px solid var(--ink);padding-top:10px}
+.toc a{display:block;padding:6px 0;color:var(--muted);text-decoration:none;font-size:14.5px;border-bottom:1px solid var(--border)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--blue);font-weight:600}
+.toc .grp{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:16px 0 4px}
+.sqlbody .block:first-of-type{margin-top:28px}
+
+/* Daftar dua kolom (kesimpulan) */
+.list2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.list2 ul{margin:8px 0 0;padding-left:18px}
+.list2 li{margin-bottom:8px}
+
+/* ---------- Tooltip ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;display:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.5;padding:9px 13px;border-radius:6px;max-width:360px}
+#tip b{color:var(--blue-light);font-weight:600}
+
+/* ---------- Layar kecil ---------- */
+@media (max-width:1280px){
+  h1{font-size:44px}
+  .page{padding:28px 24px 48px}
+  .c4,.c5,.c7,.c8{grid-column:span 6}
+}
+@media (max-width:1000px){
+  .topbar{gap:20px;padding:0 16px}
+  .topbar-note{display:none}
+  .headrow{flex-direction:column;align-items:flex-start}
+  .specsheet{grid-template-columns:repeat(2,1fr)}
+  .spec:nth-child(3){border-left:0;padding-left:0}
+  .spec:nth-child(n+3){border-top:1px solid var(--border)}
+  .c4,.c5,.c6,.c7,.c8{grid-column:span 12}
+  .twocol,.list2{grid-template-columns:1fr}
+  .sqlpage{grid-template-columns:1fr}
+  .toc{display:none}
+  .note{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  h1{font-size:36px}
+  .brand-sub{display:none}
+  .spec .v{font-size:36px}
+}
