@@ -122,7 +122,6 @@ python -m pytest
 │   ├── buat_data_js.py           membuat web/data.js dari hasil_query.json
 │   ├── hasil_query.json          hasil nyata semua query
 │   ├── web/                      dashboard (index.html, style.css, app.js, data.js, fonts/)
-│   ├── ppt/                      PPT ringkasan + script pembuatnya
 │   └── PANDUAN.md                penjelasan query dan tips demo
 ├── Dockerfile                image dashboard (Nginx non-root)
 ├── docker/nginx.conf         konfigurasi Nginx: log JSON, header keamanan, /healthz
