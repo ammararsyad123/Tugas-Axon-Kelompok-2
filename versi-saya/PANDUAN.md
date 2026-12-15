@@ -9,10 +9,8 @@
 | `dashboard_data.sql` | Data per baris pesanan untuk filter tahun di dashboard |
 | `jalankan_query.py` | Menjalankan semua query di MySQL → `hasil_query.json`, lalu membuat `web/data.js` |
 | `buat_data_js.py` | Mengubah `hasil_query.json` menjadi `web/data.js` (dipanggil otomatis oleh `jalankan_query.py`) |
-| `hasil_query.json` | Hasil nyata semua query (dipakai web & PPT) |
+| `hasil_query.json` | Hasil nyata semua query (dipakai web) |
 | `web/` | **Dashboard utama** untuk direkam (lihat di bawah) |
-| `ppt/Ringkasan_Analisis_Axon.pptx` | PPT ringkasan 12 slide (ada speaker notes) |
-| `ppt/buat_ppt.js` | Script pembuat PPT |
 
 ### Isi folder `web/`
 
@@ -59,7 +57,7 @@ python jalankan_query.py 3306 root
 - Untuk setiap query: baca *pertanyaan bisnis*, jelaskan *cara kerja*, tunjuk kode SQL (tombol **Salin** menyalin kode),
   tunjukkan tabel & grafik, lalu bacakan *insight* dan *rekomendasi*.
 
-## Warna dan huruf (sama di web dan PPT)
+## Warna dan huruf dashboard
 
 | Elemen | Nilai |
 |---|---|
